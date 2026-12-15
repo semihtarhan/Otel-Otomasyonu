@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nocturnia.ScenarioTests/Nocturnia.ScenarioTests.csproj" />
+    <Project Path="tests/Nocturnia.UiSmoke/Nocturnia.UiSmoke.csproj" />
+  </Folder>
+  <Project Path="Nocturnia/Nocturnia.csproj" />
+</Solution>

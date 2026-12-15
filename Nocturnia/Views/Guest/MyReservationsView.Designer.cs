@@ -1,0 +1,389 @@
+namespace Nocturnia.Views.Guest
+{
+    partial class MyReservationsView
+    {
+        /// <summary>Required designer variable.</summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>Clean up any resources being used.</summary>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            lblTitle = new System.Windows.Forms.Label();
+            lblDescription = new System.Windows.Forms.Label();
+            pnlToolbar = new System.Windows.Forms.Panel();
+            pnlBody = new System.Windows.Forms.Panel();
+            lblStatus = new System.Windows.Forms.Label();
+            colId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            colRoom = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            colCheckIn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            colCheckOut = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            colNights = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            colGuests = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            colTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            colStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            flpToolbar = new System.Windows.Forms.FlowLayoutPanel();
+            lblFilter = new System.Windows.Forms.Label();
+            cmbFilter = new System.Windows.Forms.ComboBox();
+            btnDetails = new System.Windows.Forms.Button();
+            btnCancel = new System.Windows.Forms.Button();
+            btnRefresh = new System.Windows.Forms.Button();
+            dgvReservations = new System.Windows.Forms.DataGridView();
+            ((System.ComponentModel.ISupportInitialize)dgvReservations).BeginInit();
+            pnlToolbar.SuspendLayout();
+            pnlBody.SuspendLayout();
+            flpToolbar.SuspendLayout();
+            SuspendLayout();
+            // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = false;
+            lblTitle.BackColor = System.Drawing.Color.Transparent;
+            lblTitle.Dock = System.Windows.Forms.DockStyle.Top;
+            lblTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 162);
+            lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
+            lblTitle.Location = new System.Drawing.Point(28, 22);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new System.Drawing.Size(844, 40);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Rezervasyonlarım";
+            lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblDescription
+            // 
+            lblDescription.AutoEllipsis = true;
+            lblDescription.AutoSize = false;
+            lblDescription.BackColor = System.Drawing.Color.Transparent;
+            lblDescription.Dock = System.Windows.Forms.DockStyle.Top;
+            lblDescription.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 162);
+            lblDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(165)))), ((int)(((byte)(174)))));
+            lblDescription.Location = new System.Drawing.Point(28, 62);
+            lblDescription.Name = "lblDescription";
+            lblDescription.Size = new System.Drawing.Size(844, 34);
+            lblDescription.TabIndex = 1;
+            lblDescription.Text = "Onay bekleyen veya onaylı rezervasyonlarınızı check-in öncesi iptal edebilirsiniz.";
+            // 
+            // pnlToolbar
+            // 
+            pnlToolbar.BackColor = System.Drawing.Color.Transparent;
+            pnlToolbar.Controls.Add(flpToolbar);
+            pnlToolbar.Dock = System.Windows.Forms.DockStyle.Top;
+            pnlToolbar.Location = new System.Drawing.Point(28, 96);
+            pnlToolbar.Name = "pnlToolbar";
+            pnlToolbar.Size = new System.Drawing.Size(844, 52);
+            pnlToolbar.TabIndex = 2;
+            // 
+            // pnlBody
+            // 
+            pnlBody.BackColor = System.Drawing.Color.Transparent;
+            pnlBody.Controls.Add(dgvReservations);
+            pnlBody.Dock = System.Windows.Forms.DockStyle.Fill;
+            pnlBody.Location = new System.Drawing.Point(28, 148);
+            pnlBody.Name = "pnlBody";
+            pnlBody.Size = new System.Drawing.Size(844, 406);
+            pnlBody.TabIndex = 3;
+            // 
+            // lblStatus
+            // 
+            lblStatus.BackColor = System.Drawing.Color.Transparent;
+            lblStatus.Dock = System.Windows.Forms.DockStyle.Bottom;
+            lblStatus.Font = new System.Drawing.Font("Segoe UI", 9F);
+            lblStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(165)))), ((int)(((byte)(174)))));
+            lblStatus.Location = new System.Drawing.Point(28, 554);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new System.Drawing.Size(844, 30);
+            lblStatus.TabIndex = 4;
+            lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // colId
+            // 
+            colId.DataPropertyName = "Id";
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            colId.DefaultCellStyle = dataGridViewCellStyle1;
+            colId.FillWeight = 7F;
+            colId.HeaderText = "No";
+            colId.Name = "colId";
+            colId.ReadOnly = true;
+            // 
+            // colRoom
+            // 
+            colRoom.DataPropertyName = "Room";
+            colRoom.FillWeight = 20F;
+            colRoom.HeaderText = "Oda";
+            colRoom.Name = "colRoom";
+            colRoom.ReadOnly = true;
+            // 
+            // colCheckIn
+            // 
+            colCheckIn.DataPropertyName = "CheckIn";
+            colCheckIn.FillWeight = 12F;
+            colCheckIn.HeaderText = "Giriş";
+            colCheckIn.Name = "colCheckIn";
+            colCheckIn.ReadOnly = true;
+            // 
+            // colCheckOut
+            // 
+            colCheckOut.DataPropertyName = "CheckOut";
+            colCheckOut.FillWeight = 12F;
+            colCheckOut.HeaderText = "Çıkış";
+            colCheckOut.Name = "colCheckOut";
+            colCheckOut.ReadOnly = true;
+            // 
+            // colNights
+            // 
+            colNights.DataPropertyName = "Nights";
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            colNights.DefaultCellStyle = dataGridViewCellStyle2;
+            colNights.FillWeight = 7F;
+            colNights.HeaderText = "Gece";
+            colNights.Name = "colNights";
+            colNights.ReadOnly = true;
+            // 
+            // colGuests
+            // 
+            colGuests.DataPropertyName = "Guests";
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            colGuests.DefaultCellStyle = dataGridViewCellStyle3;
+            colGuests.FillWeight = 7F;
+            colGuests.HeaderText = "Kişi";
+            colGuests.Name = "colGuests";
+            colGuests.ReadOnly = true;
+            // 
+            // colTotal
+            // 
+            colTotal.DataPropertyName = "Total";
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle4.Format = "N2";
+            colTotal.DefaultCellStyle = dataGridViewCellStyle4;
+            colTotal.FillWeight = 14F;
+            colTotal.HeaderText = "Tutar (₺)";
+            colTotal.Name = "colTotal";
+            colTotal.ReadOnly = true;
+            // 
+            // colStatus
+            // 
+            colStatus.DataPropertyName = "Status";
+            colStatus.FillWeight = 16F;
+            colStatus.HeaderText = "Durum";
+            colStatus.Name = "colStatus";
+            colStatus.ReadOnly = true;
+            // 
+            // flpToolbar
+            // 
+            flpToolbar.BackColor = System.Drawing.Color.Transparent;
+            flpToolbar.Controls.Add(lblFilter);
+            flpToolbar.Controls.Add(cmbFilter);
+            flpToolbar.Controls.Add(btnDetails);
+            flpToolbar.Controls.Add(btnCancel);
+            flpToolbar.Controls.Add(btnRefresh);
+            flpToolbar.Dock = System.Windows.Forms.DockStyle.Fill;
+            flpToolbar.Location = new System.Drawing.Point(0, 0);
+            flpToolbar.Margin = new System.Windows.Forms.Padding(0);
+            flpToolbar.Name = "flpToolbar";
+            flpToolbar.Size = new System.Drawing.Size(844, 52);
+            flpToolbar.TabIndex = 5;
+            // 
+            // lblFilter
+            // 
+            lblFilter.AutoSize = true;
+            lblFilter.BackColor = System.Drawing.Color.Transparent;
+            lblFilter.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 162);
+            lblFilter.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(165)))), ((int)(((byte)(174)))));
+            lblFilter.Margin = new System.Windows.Forms.Padding(0, 9, 6, 0);
+            lblFilter.Name = "lblFilter";
+            lblFilter.TabIndex = 0;
+            lblFilter.Text = "Göster";
+            // 
+            // cmbFilter
+            // 
+            cmbFilter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(28)))), ((int)(((byte)(31)))), ((int)(((byte)(38)))));
+            cmbFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            cmbFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            cmbFilter.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
+            cmbFilter.Items.AddRange(new object[] { "Tümü", "Aktif (bekleyen / onaylı / konaklıyor)", "Geçmiş", "İptal / Red" });
+            cmbFilter.Margin = new System.Windows.Forms.Padding(0, 4, 8, 0);
+            cmbFilter.Name = "cmbFilter";
+            cmbFilter.Size = new System.Drawing.Size(260, 25);
+            cmbFilter.TabIndex = 1;
+            cmbFilter.SelectedIndexChanged += cmbFilter_SelectedIndexChanged;
+            // 
+            // btnDetails
+            // 
+            btnDetails.AutoSize = true;
+            btnDetails.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            btnDetails.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(48)))), ((int)(((byte)(59)))));
+            btnDetails.Cursor = System.Windows.Forms.Cursors.Hand;
+            btnDetails.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(59)))), ((int)(((byte)(71)))));
+            btnDetails.FlatAppearance.BorderSize = 1;
+            btnDetails.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(68)))), ((int)(((byte)(68)))));
+            btnDetails.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(68)))), ((int)(((byte)(68)))));
+            btnDetails.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            btnDetails.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 162);
+            btnDetails.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
+            btnDetails.Margin = new System.Windows.Forms.Padding(0, 0, 8, 8);
+            btnDetails.MinimumSize = new System.Drawing.Size(0, 34);
+            btnDetails.Name = "btnDetails";
+            btnDetails.Padding = new System.Windows.Forms.Padding(12, 2, 12, 2);
+            btnDetails.TabIndex = 2;
+            btnDetails.Text = "Detay";
+            btnDetails.UseVisualStyleBackColor = false;
+            btnDetails.Click += btnDetails_Click;
+            // 
+            // btnCancel
+            // 
+            btnCancel.AutoSize = true;
+            btnCancel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            btnCancel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(48)))));
+            btnCancel.Cursor = System.Windows.Forms.Cursors.Hand;
+            btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(108)))), ((int)(((byte)(108)))));
+            btnCancel.FlatAppearance.BorderSize = 1;
+            btnCancel.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(62)))), ((int)(((byte)(48)))), ((int)(((byte)(57)))));
+            btnCancel.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(62)))), ((int)(((byte)(48)))), ((int)(((byte)(57)))));
+            btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            btnCancel.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 162);
+            btnCancel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(108)))), ((int)(((byte)(108)))));
+            btnCancel.Margin = new System.Windows.Forms.Padding(0, 0, 8, 8);
+            btnCancel.MinimumSize = new System.Drawing.Size(0, 34);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Padding = new System.Windows.Forms.Padding(12, 2, 12, 2);
+            btnCancel.TabIndex = 3;
+            btnCancel.Text = "İptal Et";
+            btnCancel.UseVisualStyleBackColor = false;
+            btnCancel.Click += btnCancel_Click;
+            // 
+            // btnRefresh
+            // 
+            btnRefresh.AutoSize = true;
+            btnRefresh.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            btnRefresh.BackColor = System.Drawing.Color.Transparent;
+            btnRefresh.Cursor = System.Windows.Forms.Cursors.Hand;
+            btnRefresh.FlatAppearance.BorderSize = 0;
+            btnRefresh.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(48)))), ((int)(((byte)(59)))));
+            btnRefresh.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(48)))), ((int)(((byte)(59)))));
+            btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            btnRefresh.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 162);
+            btnRefresh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(165)))), ((int)(((byte)(174)))));
+            btnRefresh.Margin = new System.Windows.Forms.Padding(0, 0, 8, 8);
+            btnRefresh.MinimumSize = new System.Drawing.Size(0, 34);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Padding = new System.Windows.Forms.Padding(12, 2, 12, 2);
+            btnRefresh.TabIndex = 4;
+            btnRefresh.Text = "Yenile";
+            btnRefresh.UseVisualStyleBackColor = false;
+            btnRefresh.Click += btnRefresh_Click;
+            // 
+            // dgvReservations
+            // 
+            dgvReservations.AllowUserToAddRows = false;
+            dgvReservations.AllowUserToDeleteRows = false;
+            dgvReservations.AllowUserToResizeRows = false;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(42)))), ((int)(((byte)(52)))));
+            dgvReservations.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
+            dgvReservations.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            dgvReservations.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(48)))));
+            dgvReservations.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            dgvReservations.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvReservations.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(48)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 162);
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(165)))), ((int)(((byte)(174)))));
+            dataGridViewCellStyle6.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(48)))), ((int)(((byte)(59)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(165)))), ((int)(((byte)(174)))));
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            dgvReservations.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dgvReservations.ColumnHeadersHeight = 38;
+            dgvReservations.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvReservations.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { colId, colRoom, colCheckIn, colCheckOut, colNights, colGuests, colTotal, colStatus });
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(38)))), ((int)(((byte)(48)))));
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 162);
+            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
+            dataGridViewCellStyle7.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(74)))), ((int)(((byte)(66)))), ((int)(((byte)(50)))));
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            dgvReservations.DefaultCellStyle = dataGridViewCellStyle7;
+            dgvReservations.Dock = System.Windows.Forms.DockStyle.Fill;
+            dgvReservations.EnableHeadersVisualStyles = false;
+            dgvReservations.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 162);
+            dgvReservations.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(59)))), ((int)(((byte)(71)))));
+            dgvReservations.MultiSelect = false;
+            dgvReservations.Name = "dgvReservations";
+            dgvReservations.ReadOnly = true;
+            dgvReservations.RowHeadersVisible = false;
+            dgvReservations.RowTemplate.Height = 34;
+            dgvReservations.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            dgvReservations.TabIndex = 0;
+            dgvReservations.CellFormatting += dgvReservations_CellFormatting;
+            dgvReservations.CellDoubleClick += dgvReservations_CellDoubleClick;
+            // 
+            // MyReservationsView
+            // 
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Inherit;
+            BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(25)))), ((int)(((byte)(31)))));
+            Controls.Add(pnlBody);
+            Controls.Add(lblStatus);
+            Controls.Add(pnlToolbar);
+            Controls.Add(lblDescription);
+            Controls.Add(lblTitle);
+            Font = new System.Drawing.Font("Segoe UI", 10F);
+            Name = "MyReservationsView";
+            Padding = new System.Windows.Forms.Padding(28, 22, 28, 16);
+            Size = new System.Drawing.Size(900, 600);
+            Load += MyReservationsView_Load;
+            ((System.ComponentModel.ISupportInitialize)dgvReservations).EndInit();
+            pnlToolbar.ResumeLayout(false);
+            pnlBody.ResumeLayout(false);
+            flpToolbar.ResumeLayout(false);
+            flpToolbar.PerformLayout();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.Label lblDescription;
+        private System.Windows.Forms.Panel pnlToolbar;
+        private System.Windows.Forms.Panel pnlBody;
+        private System.Windows.Forms.Label lblStatus;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colRoom;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colCheckIn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colCheckOut;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colNights;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colGuests;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTotal;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colStatus;
+        private System.Windows.Forms.FlowLayoutPanel flpToolbar;
+        private System.Windows.Forms.Label lblFilter;
+        private System.Windows.Forms.ComboBox cmbFilter;
+        private System.Windows.Forms.Button btnDetails;
+        private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.Button btnRefresh;
+        private System.Windows.Forms.DataGridView dgvReservations;
+    }
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Arayüz duman testi: her rol ile giriş yapar, tüm ekranları ve modalları açar,
+       ekran görüntüsü alır ve açılan hata kutularını raporlar. Windows'ta çalışır. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Nocturnia\Nocturnia.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+# Build
+bin/
+obj/
+.vs/
+*.user
+*.suo
+# Yerel bağlantı bilgisi - Git'e eklenmez
+appsettings.json
+# Uygulama logları
+logs/
+test-results.md
