@@ -13,9 +13,6 @@ Hemen çalıştırmak için: [Kurulum ve Çalıştırma Rehberi](#9-kurulum-ve-�
 Bu belge projenin teknik dokümantasyonudur; dosya ve sınıf adları gerçek proje dosyalarıdır. Bulunmayan veya eksik özellikler [Projenin Mevcut Durumu ve Sınırlamalar](#13-projenin-mevcut-durumu-ve-sınırlamalar)
 bölümünde açıkça belirtilmiştir.
 
-> Ad hakkında: Uygulamanın, projenin ve namespace'lerin adı **Nocturnia**'dır. Veritabanı adı (`darknet_pms`) ve demo
-> e-postalarının uzantısı (`@darknet.local`) geliştirmenin ilk adından kalmıştır; bu bir hata değildir.
-
 ---
 
 ## İçindekiler
@@ -334,7 +331,7 @@ flowchart TD
     S --> R["Repository'ler<br/>Data/Repositories/*Repository.cs<br/>parametreli SQL"]
     R --> D["Db yardımcı sınıfı<br/>Data/Database/Db.cs"]
     S --> C["DbConnectionFactory<br/>NpgsqlDataSource (bağlantı havuzu)"]
-    D --> P[("PostgreSQL<br/>darknet_pms")]
+    D --> P[("PostgreSQL<br/>nocturnia")]
     C --> P
     S -.-> H["Helpers<br/>SessionContext · Validator · PasswordHasher · ErrorLogger"]
     F -.->|"Ui.RunAsync ile hata gösterimi"| H
@@ -909,7 +906,7 @@ erDiagram
 
 ### 6.3. Örnek veri (seed.sql)
 
-`seed.sql` şunları ekler: 5 rol; her rol için bir demo kullanıcı (`@darknet.local` uzantılı); 4 personel ve 3 misafir
+`seed.sql` şunları ekler: 5 rol; her rol için bir demo kullanıcı (`@nocturnia.local` uzantılı); 4 personel ve 3 misafir
 (biri portal hesabına bağlı); 3 oda kategorisi (Standard 2.500 ₺, Deluxe 4.000 ₺, Suite 7.500 ₺); 10 oda
 (101-104, 201-204, 301-302; 103 temizlikte, 202 dolu, 204 bakımda); 6 hizmet (Restaurant, Spa & Pool, Room Service,
 Laundry, Parking, Minibar); onay modu `StaffApproval`; 202 numaralı odada konaklayan bir misafir (folio bakiyesi
@@ -922,11 +919,11 @@ hesaplandığı için demo her gün güncel görünür.
 
 | Demo e-posta | Rol |
 |---|---|
-| admin@darknet.local | Yönetici (Admin) |
-| manager@darknet.local | Müdür (Manager) |
-| resepsiyon@darknet.local | Resepsiyonist (Receptionist) |
-| temizlik@darknet.local | Kat Hizmetleri (Housekeeping) |
-| misafir@darknet.local | Misafir (Guest, "Ada Örnek") |
+| admin@nocturnia.local | Yönetici (Admin) |
+| manager@nocturnia.local | Müdür (Manager) |
+| resepsiyon@nocturnia.local | Resepsiyonist (Receptionist) |
+| temizlik@nocturnia.local | Kat Hizmetleri (Housekeeping) |
+| misafir@nocturnia.local | Misafir (Guest, "Ada Örnek") |
 
 ### 6.4. Bağlantı nasıl kuruluyor?
 
@@ -1449,13 +1446,13 @@ Aşağıdaki komutlar deponun kök klasöründe çalıştırılır.
 PowerShell veya Komut İstemi'nde (PostgreSQL `bin` klasörü PATH'te olmalı):
 
 ```bash
-createdb -U postgres darknet_pms
-psql -U postgres -d darknet_pms -f Nocturnia/SQL/schema.sql
-psql -U postgres -d darknet_pms -f Nocturnia/SQL/seed.sql
+createdb -U postgres nocturnia
+psql -U postgres -d nocturnia -f Nocturnia/SQL/schema.sql
+psql -U postgres -d nocturnia -f Nocturnia/SQL/seed.sql
 ```
 
 - `schema.sql` tabloları önce silip yeniden kurar. Demo verisine dönmek için iki dosyayı tekrar çalıştırmak yeterlidir.
-- pgAdmin kullanılıyorsa: `darknet_pms` adlı veritabanını oluşturun, Query Tool'da önce `schema.sql`, sonra `seed.sql`
+- pgAdmin kullanılıyorsa: `nocturnia` adlı veritabanını oluşturun, Query Tool'da önce `schema.sql`, sonra `seed.sql`
   dosyasını açıp çalıştırın.
 
 ### 9.4. Bağlantı ayarı
@@ -1623,7 +1620,7 @@ veritabanında** dener. Her senaryodan önce test veritabanı `schema.sql` + `se
 veritabanını vermeyin):
 
 ```bash
-createdb -U postgres darknet_pms_test
+createdb -U postgres nocturnia_test
 dotnet run --project tests/Nocturnia.ScenarioTests -- "<test veritabanı bağlantı cümlesi>"
 ```
 

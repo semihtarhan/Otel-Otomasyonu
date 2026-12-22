@@ -14,17 +14,17 @@ using Npgsql;
 
 var connectionString = args.Length > 0
     ? args[0]
-    : "Host=localhost;Port=5432;Database=darknet_pms_test;Username=postgres;Password=postgres";
+    : "Host=localhost;Port=5432;Database=nocturnia_test;Username=postgres;Password=postgres";
 
 var runner = new ScenarioRunner(connectionString);
 await runner.EnsureDatabaseAsync();
 
-const string Pw = "Darknet123!";
+const string Pw = "Nocturnia123!";
 var today = Formatting.Today;
 
 await runner.Run(1, "Aynı oda çakışan tarihlerde iki kişiye Confirmed edilemez", async t =>
 {
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var bora = await t.GuestIdAsync("bora.test@example.com");
     var ceren = await t.GuestIdAsync("ceren.deneme@example.com");
     var room = await t.RoomIdAsync("102");
@@ -40,8 +40,8 @@ await runner.Run(1, "Aynı oda çakışan tarihlerde iki kişiye Confirmed edile
 
     // Eşzamanlı iki istek: EXCLUDE kısıtı yalnızca birine izin vermeli.
     var room104 = await t.RoomIdAsync("104");
-    var deskA = await t.LoginAsync("resepsiyon@darknet.local", Pw);
-    var deskB = await t.LoginAsync("manager@darknet.local", Pw);
+    var deskA = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
+    var deskB = await t.LoginAsync("manager@nocturnia.local", Pw);
     var results = await Task.WhenAll(
         Try(() => deskA.Reservations.CreateAsync(bora, room104, today.AddDays(40), today.AddDays(42), 1)),
         Try(() => deskB.Reservations.CreateAsync(ceren, room104, today.AddDays(41), today.AddDays(43), 1)));
@@ -57,7 +57,7 @@ await runner.Run(2, "Pending müsaitliği bloke etmez; onayda müsaitlik yeniden
     var anon = t.NewServices();
     await anon.Auth.RegisterGuestAsync("Deniz", "Ikinci", "ikinci@example.com", null, "Parola123", "Parola123");
 
-    var ada = await t.LoginAsync("misafir@darknet.local", Pw);
+    var ada = await t.LoginAsync("misafir@nocturnia.local", Pw);
     var second = await t.LoginAsync("ikinci@example.com", "Parola123");
     var r1 = await ada.Reservations.CreateAsync(null, room, today.AddDays(30), today.AddDays(33), 2);
     var r2 = await second.Reservations.CreateAsync(null, room, today.AddDays(31), today.AddDays(32), 2);
@@ -67,7 +67,7 @@ await runner.Run(2, "Pending müsaitliği bloke etmez; onayda müsaitlik yeniden
     var available = await ada.Rooms.SearchAvailableAsync(today.AddDays(30), today.AddDays(33), 2);
     t.Assert(available.Any(r => r.Id == room), "Pending talep varken oda hâlâ müsait görünüyor");
 
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     await desk.Reservations.ApproveAsync(r1.Id);
     t.Assert((await desk.Reservations.GetAsync(r1.Id)).Status == ReservationStatus.Confirmed, "ilk talep onaylandı");
     await t.ExpectBusinessError(() => desk.Reservations.ApproveAsync(r2.Id), "çakışan ikinci talebin onayı reddedildi");
@@ -76,7 +76,7 @@ await runner.Run(2, "Pending müsaitliği bloke etmez; onayda müsaitlik yeniden
     t.Assert((await desk.Reservations.GetAsync(r2.Id)).Status == ReservationStatus.Rejected, "personel talebi reddetti");
 
     // Otomatik onay modu
-    var admin = await t.LoginAsync("admin@darknet.local", Pw);
+    var admin = await t.LoginAsync("admin@nocturnia.local", Pw);
     await admin.Settings.SetApprovalModeAsync(ApprovalMode.Automatic);
     var r3 = await ada.Reservations.CreateAsync(null, await t.RoomIdAsync("302"), today.AddDays(5), today.AddDays(6), 2);
     t.Assert(r3.Status == ReservationStatus.Confirmed, "Automatic modda misafir talebi doğrudan Confirmed");
@@ -84,7 +84,7 @@ await runner.Run(2, "Pending müsaitliği bloke etmez; onayda müsaitlik yeniden
 
 await runner.Run(3, "Kişi sayısı oda kapasitesini aşamaz", async t =>
 {
-    var ada = await t.LoginAsync("misafir@darknet.local", Pw);
+    var ada = await t.LoginAsync("misafir@nocturnia.local", Pw);
     await t.ExpectBusinessError(() => ada.Reservations.CreateAsync(null, t.RoomIdAsync("101").Result, today.AddDays(3), today.AddDays(4), 3),
         "2 kişilik odaya 3 kişi reddedildi");
     var rooms = await ada.Rooms.SearchAvailableAsync(today.AddDays(3), today.AddDays(4), 4);
@@ -93,7 +93,7 @@ await runner.Run(3, "Kişi sayısı oda kapasitesini aşamaz", async t =>
 
 await runner.Run(4, "Çıkış tarihi girişten önce veya aynı gün olamaz", async t =>
 {
-    var ada = await t.LoginAsync("misafir@darknet.local", Pw);
+    var ada = await t.LoginAsync("misafir@nocturnia.local", Pw);
     var room = await t.RoomIdAsync("102");
     await t.ExpectBusinessError(() => ada.Reservations.CreateAsync(null, room, today.AddDays(5), today.AddDays(5), 1), "aynı gün reddedildi");
     await t.ExpectBusinessError(() => ada.Reservations.CreateAsync(null, room, today.AddDays(5), today.AddDays(3), 1), "önceki gün reddedildi");
@@ -105,12 +105,12 @@ await runner.Run(4, "Çıkış tarihi girişten önce veya aynı gün olamaz", a
 
 await runner.Run(5, "Var olmayan / uygunsuz misafirle rezervasyon oluşturulamaz", async t =>
 {
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var room = await t.RoomIdAsync("102");
     await t.ExpectBusinessError(() => desk.Reservations.CreateAsync(999999, room, today.AddDays(2), today.AddDays(3), 1), "var olmayan misafir reddedildi");
     await t.ExpectBusinessError(() => desk.Reservations.CreateAsync(null, room, today.AddDays(2), today.AddDays(3), 1), "misafir seçilmeden reddedildi");
     // Misafir, başka misafir adına rezervasyon açamaz: guestId parametresi yok sayılır.
-    var ada = await t.LoginAsync("misafir@darknet.local", Pw);
+    var ada = await t.LoginAsync("misafir@nocturnia.local", Pw);
     var bora = await t.GuestIdAsync("bora.test@example.com");
     var res = await ada.Reservations.CreateAsync(bora, room, today.AddDays(2), today.AddDays(3), 1);
     t.Assert(res.GuestId == ada.Session.GuestId, "misafirin gönderdiği başka guestId yok sayıldı, kendi adına açıldı");
@@ -118,7 +118,7 @@ await runner.Run(5, "Var olmayan / uygunsuz misafirle rezervasyon oluşturulamaz
 
 await runner.Run(6, "İptal edilmiş veya reddedilmiş rezervasyona check-in yapılamaz", async t =>
 {
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var ceren = await t.GuestIdAsync("ceren.deneme@example.com");
     var r = await desk.Reservations.CreateAsync(ceren, await t.RoomIdAsync("102"), today, today.AddDays(1), 1);
     await desk.Reservations.CancelAsync(r.Id);
@@ -132,7 +132,7 @@ await runner.Run(6, "İptal edilmiş veya reddedilmiş rezervasyona check-in yap
 
 await runner.Run(7, "Başarısız kart simülasyonu bakiyeyi düşürmez ve Failed kaydedilir", async t =>
 {
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var folioId = await t.InHouseFolioIdAsync();
     var before = (await desk.Folios.GetSummaryAsync(folioId)).Balance;
     var result = await desk.Payments.TakePaymentAsync(folioId, 1000m, PaymentMethod.SimulatedCard, false, Guid.NewGuid());
@@ -145,7 +145,7 @@ await runner.Run(7, "Başarısız kart simülasyonu bakiyeyi düşürmez ve Fail
 
 await runner.Run(8, "Kısmi ödemeler bakiyeyi doğru azaltır; toplam borcu aşamaz", async t =>
 {
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var folioId = await t.InHouseFolioIdAsync();
     var start = (await desk.Folios.GetSummaryAsync(folioId)).Balance;   // 16000 + 1700 - 5000 = 12700
     t.Assert(start == 12700m, $"başlangıç bakiyesi 12.700,00 ₺ ({Formatting.Money(start)})");
@@ -161,7 +161,7 @@ await runner.Run(8, "Kısmi ödemeler bakiyeyi doğru azaltır; toplam borcu aş
         "sıfır tutarlı ödeme reddedildi");
 
     // Eşzamanlı iki ödeme toplamda borcu aşamaz (folio satır kilidi)
-    var deskB = await t.LoginAsync("manager@darknet.local", Pw);
+    var deskB = await t.LoginAsync("manager@nocturnia.local", Pw);
     var outcomes = await Task.WhenAll(
         Try(() => desk.Payments.TakePaymentAsync(folioId, 6000m, PaymentMethod.Cash, true, Guid.NewGuid())),
         Try(() => deskB.Payments.TakePaymentAsync(folioId, 6000m, PaymentMethod.Cash, true, Guid.NewGuid())));
@@ -174,7 +174,7 @@ await runner.Run(8, "Kısmi ödemeler bakiyeyi doğru azaltır; toplam borcu aş
 
 await runner.Run(9, "Aynı ödeme isteğinin tekrarı çift tahsilata yol açmaz", async t =>
 {
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var folioId = await t.InHouseFolioIdAsync();
     var key = Guid.NewGuid();
     var first = await desk.Payments.TakePaymentAsync(folioId, 500m, PaymentMethod.Cash, true, key);
@@ -183,7 +183,7 @@ await runner.Run(9, "Aynı ödeme isteğinin tekrarı çift tahsilata yol açmaz
 
     // Çift tıklama: aynı anahtarla eşzamanlı iki istek
     var key2 = Guid.NewGuid();
-    var deskB = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var deskB = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     await Task.WhenAll(
         desk.Payments.TakePaymentAsync(folioId, 300m, PaymentMethod.Cash, true, key2),
         deskB.Payments.TakePaymentAsync(folioId, 300m, PaymentMethod.Cash, true, key2));
@@ -195,7 +195,7 @@ await runner.Run(9, "Aynı ödeme isteğinin tekrarı çift tahsilata yol açmaz
 
 await runner.Run(10, "Folio = Toplam Ücretler - Başarılı Ödemeler (kuruşu kuruşuna)", async t =>
 {
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var folioId = await t.InHouseFolioIdAsync();
     var minibar = await t.ScalarAsync<long>("SELECT id FROM services WHERE name = 'Minibar'");
     var laundry = await t.ScalarAsync<long>("SELECT id FROM services WHERE name = 'Laundry'");
@@ -217,7 +217,7 @@ await runner.Run(10, "Folio = Toplam Ücretler - Başarılı Ödemeler (kuruşu 
     t.Assert(dbBalance == s.Balance, "SQL ile hesaplanan bakiye uygulamayla aynı");
 
     // Fiyat snapshot'ı: hizmet fiyatı değişse de geçmiş satır değişmez
-    var manager = await t.LoginAsync("manager@darknet.local", Pw);
+    var manager = await t.LoginAsync("manager@nocturnia.local", Pw);
     var svc = (await manager.Catalog.GetAllAsync(true)).First(x => x.Id == minibar);
     svc.UnitPrice = 999m;
     await manager.Catalog.SaveAsync(svc);
@@ -227,7 +227,7 @@ await runner.Run(10, "Folio = Toplam Ücretler - Başarılı Ödemeler (kuruşu 
 
 await runner.Run(11, "Bakiye varken check-out yapılamaz ve folio kapanmaz", async t =>
 {
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var resId = await t.ScalarAsync<long>("SELECT id FROM reservations WHERE status = 'CheckedIn'");
     var folioId = await t.InHouseFolioIdAsync();
     await t.ExpectBusinessError(() => desk.FrontDesk.CheckOutAsync(resId), "bakiye 12.700 ₺ iken check-out reddedildi");
@@ -243,7 +243,7 @@ await runner.Run(11, "Bakiye varken check-out yapılamaz ve folio kapanmaz", asy
 
 await runner.Run(12, "Check-out sonrası oda Cleaning olur; temizlik bitmeden check-in'e açılmaz", async t =>
 {
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var resId = await t.ScalarAsync<long>("SELECT id FROM reservations WHERE status = 'CheckedIn'");
     await desk.Payments.TakePaymentAsync(await t.InHouseFolioIdAsync(), 12700m, PaymentMethod.Cash, true, Guid.NewGuid());
     await desk.FrontDesk.CheckOutAsync(resId);
@@ -256,11 +256,11 @@ await runner.Run(12, "Check-out sonrası oda Cleaning olur; temizlik bitmeden ch
     var newRes = await desk.Reservations.CreateAsync(ceren, room202, today, today.AddDays(1), 1);
     await t.ExpectBusinessError(() => desk.FrontDesk.CheckInAsync(newRes.Id), "temizlikteki odaya check-in reddedildi");
 
-    var hk = await t.LoginAsync("temizlik@darknet.local", Pw);
+    var hk = await t.LoginAsync("temizlik@nocturnia.local", Pw);
     await hk.Housekeeping.AdvanceAsync(taskId);   // Dirty -> Cleaning
     await hk.Housekeeping.AdvanceAsync(taskId);   // Cleaning -> Clean
     await t.ExpectAuthError(() => hk.Housekeeping.AdvanceAsync(taskId), "kontrol adımı kat görevlisine kapalı");
-    var manager = await t.LoginAsync("manager@darknet.local", Pw);
+    var manager = await t.LoginAsync("manager@nocturnia.local", Pw);
     await manager.Housekeeping.AdvanceAsync(taskId); // Clean -> Inspected
     t.Assert(await t.ScalarAsync<string>($"SELECT status FROM rooms WHERE id = {room202}") == "Available", "kontrol sonrası oda Available");
     await desk.FrontDesk.CheckInAsync(newRes.Id);
@@ -269,7 +269,7 @@ await runner.Run(12, "Check-out sonrası oda Cleaning olur; temizlik bitmeden ch
 
 await runner.Run(13, "Maintenance oda rezervasyon ve check-in'e kapalı", async t =>
 {
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var ceren = await t.GuestIdAsync("ceren.deneme@example.com");
     var room204 = await t.RoomIdAsync("204");
     var search = await desk.Rooms.SearchAvailableAsync(today.AddDays(1), today.AddDays(2), 1);
@@ -278,7 +278,7 @@ await runner.Run(13, "Maintenance oda rezervasyon ve check-in'e kapalı", async 
 
     var room203 = await t.RoomIdAsync("203");
     var r = await desk.Reservations.CreateAsync(ceren, room203, today, today.AddDays(2), 1);
-    var manager = await t.LoginAsync("manager@darknet.local", Pw);
+    var manager = await t.LoginAsync("manager@nocturnia.local", Pw);
     await t.ExpectAuthError(() => desk.Rooms.ChangeStatusAsync(room203, RoomStatus.Maintenance), "resepsiyon odayı bakıma alamaz");
     await manager.Rooms.ChangeStatusAsync(room203, RoomStatus.Maintenance);
     await t.ExpectBusinessError(() => desk.FrontDesk.CheckInAsync(r.Id), "bakıma alınan odaya check-in reddedildi");
@@ -290,9 +290,9 @@ await runner.Run(13, "Maintenance oda rezervasyon ve check-in'e kapalı", async 
 await runner.Run(14, "Yetkisiz rol yönetim/ödeme işlemlerine erişemez", async t =>
 {
     var folioId = await t.InHouseFolioIdAsync();
-    var hk = await t.LoginAsync("temizlik@darknet.local", Pw);
-    var ada = await t.LoginAsync("misafir@darknet.local", Pw);
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var hk = await t.LoginAsync("temizlik@nocturnia.local", Pw);
+    var ada = await t.LoginAsync("misafir@nocturnia.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     await t.ExpectAuthError(() => hk.Payments.TakePaymentAsync(folioId, 10m, PaymentMethod.Cash, true, Guid.NewGuid()), "Housekeeping ödeme alamaz");
     await t.ExpectAuthError(() => ada.Payments.TakePaymentAsync(folioId, 10m, PaymentMethod.Cash, true, Guid.NewGuid()), "Guest ödeme alamaz");
     await t.ExpectAuthError(() => ada.Reservations.SearchAsync(null, null, null, null), "Guest tüm rezervasyonları listeleyemez");
@@ -301,7 +301,7 @@ await runner.Run(14, "Yetkisiz rol yönetim/ödeme işlemlerine erişemez", asyn
     await t.ExpectAuthError(() => desk.Employees.GetAllAsync(), "Resepsiyon personel listesine erişemez");
     await t.ExpectAuthError(() => desk.Reports.GetCollectionsAsync(today, today), "Resepsiyon raporlara erişemez");
     await t.ExpectAuthError(() => hk.FrontDesk.CheckInAsync(1), "Housekeeping check-in yapamaz");
-    var manager = await t.LoginAsync("manager@darknet.local", Pw);
+    var manager = await t.LoginAsync("manager@nocturnia.local", Pw);
     await t.ExpectAuthError(() => manager.Settings.SetApprovalModeAsync(ApprovalMode.Automatic), "Manager sistem ayarını değiştiremez");
     await t.ExpectAuthError(() => manager.Employees.SaveAsync(new Employee { FirstName = "X", LastName = "Y", Email = "x@y.com", Role = UserRole.Admin, HireDate = today, IsActive = true }, "Parola123"),
         "Manager Admin hesabı oluşturamaz");
@@ -311,7 +311,7 @@ await runner.Run(14, "Yetkisiz rol yönetim/ödeme işlemlerine erişemez", asyn
 
 await runner.Run(15, "Misafir başka misafirin rezervasyon/folio bilgisine erişemez", async t =>
 {
-    var ada = await t.LoginAsync("misafir@darknet.local", Pw);
+    var ada = await t.LoginAsync("misafir@nocturnia.local", Pw);
     var boraRes = await t.ScalarAsync<long>("SELECT id FROM reservations WHERE status = 'CheckedIn'");
     var boraFolio = await t.InHouseFolioIdAsync();
     await t.ExpectAuthError(() => ada.Reservations.GetAsync(boraRes), "başka misafirin rezervasyonu ID ile açılamadı");
@@ -330,7 +330,7 @@ await runner.Run(16, "PostgreSQL kapalıyken uygulama çökmez, bağlantı hatas
     var services = new AppServices(badDb);
     try
     {
-        await services.Auth.LoginAsync("admin@darknet.local", Pw);
+        await services.Auth.LoginAsync("admin@nocturnia.local", Pw);
         t.Assert(false, "bağlantı hatası bekleniyordu");
     }
     catch (Exception ex)
@@ -343,7 +343,7 @@ await runner.Run(16, "PostgreSQL kapalıyken uygulama çökmez, bağlantı hatas
 
 await runner.Run(17, "Check-in/check-out ara adımı hata verirse transaction tümüyle geri alınır", async t =>
 {
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var cerenRes = await t.ScalarAsync<long>("SELECT id FROM reservations WHERE status = 'Confirmed' LIMIT 1");
     var room = await t.ScalarAsync<long>($"SELECT room_id FROM reservations WHERE id = {cerenRes}");
 
@@ -378,14 +378,14 @@ await runner.Run(17, "Check-in/check-out ara adımı hata verirse transaction t�
 
 await runner.Run(18, "Ek: fiyat önceliği ve snapshot (oda özel fiyatı > kategori fiyatı)", async t =>
 {
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var ceren = await t.GuestIdAsync("ceren.deneme@example.com");
     var r104 = await desk.Reservations.CreateAsync(ceren, await t.RoomIdAsync("104"), today.AddDays(10), today.AddDays(13), 1);
     t.Assert(r104.NightlyRateSnapshot == 2000m && r104.TotalAmount == 6000m, "özel fiyatlı oda: 3 x 2.000 = 6.000 ₺");
     var r102 = await desk.Reservations.CreateAsync(ceren, await t.RoomIdAsync("102"), today.AddDays(10), today.AddDays(12), 1);
     t.Assert(r102.NightlyRateSnapshot == 2500m && r102.TotalAmount == 5000m, "özel fiyatsız oda kategori fiyatını kullandı");
 
-    var manager = await t.LoginAsync("manager@darknet.local", Pw);
+    var manager = await t.LoginAsync("manager@nocturnia.local", Pw);
     var standard = (await manager.Rooms.GetRoomTypesAsync()).First(x => x.Name == "Standard");
     standard.BaseNightlyRate = 3000m;
     await manager.Rooms.SaveRoomTypeAsync(standard);
@@ -395,7 +395,7 @@ await runner.Run(18, "Ek: fiyat önceliği ve snapshot (oda özel fiyatı > kate
 
 await runner.Run(19, "Ek: gösterge paneli, raporlar, personel ve kat hizmetleri sorguları", async t =>
 {
-    var manager = await t.LoginAsync("manager@darknet.local", Pw);
+    var manager = await t.LoginAsync("manager@nocturnia.local", Pw);
     var stats = await manager.Reports.GetDashboardStatsAsync();
     t.Assert(stats.TotalRooms == 10 && stats.OccupiedRooms == 1 && stats.CleaningRooms == 1 && stats.MaintenanceRooms == 1,
         $"oda sayıları doğru (toplam {stats.TotalRooms}, dolu {stats.OccupiedRooms}, temizlikte {stats.CleaningRooms}, bakımda {stats.MaintenanceRooms})");
@@ -409,16 +409,16 @@ await runner.Run(19, "Ek: gösterge paneli, raporlar, personel ve kat hizmetleri
     t.Assert((await manager.Reports.GetReservationStatusAsync(from, to)).Sum(r => r.Count) >= 2, "rezervasyon durum raporu");
     t.Assert((await manager.Reports.GetGuestStaysAsync(from, to)).Count == 1, "misafir konaklama raporu");
 
-    var id = await manager.Employees.SaveAsync(new Employee { FirstName = "Yeni", LastName = "Resepsiyon", Email = "yeni@darknet.local",
+    var id = await manager.Employees.SaveAsync(new Employee { FirstName = "Yeni", LastName = "Resepsiyon", Email = "yeni@nocturnia.local",
         Role = UserRole.Receptionist, HireDate = today, IsActive = true }, "Parola123");
-    var newbie = await t.LoginAsync("yeni@darknet.local", "Parola123");
+    var newbie = await t.LoginAsync("yeni@nocturnia.local", "Parola123");
     t.Assert(newbie.Session.Role == UserRole.Receptionist, "Manager'ın açtığı personel hesabı giriş yapabildi");
     var emp = (await manager.Employees.GetAllAsync()).First(e => e.Id == id);
     emp.IsActive = false;
     await manager.Employees.SaveAsync(emp, null);
-    await t.ExpectBusinessError(() => t.LoginAsync("yeni@darknet.local", "Parola123"), "pasifleştirilen personel giriş yapamadı");
+    await t.ExpectBusinessError(() => t.LoginAsync("yeni@nocturnia.local", "Parola123"), "pasifleştirilen personel giriş yapamadı");
 
-    var hk = await t.LoginAsync("temizlik@darknet.local", Pw);
+    var hk = await t.LoginAsync("temizlik@nocturnia.local", Pw);
     t.Assert((await hk.Housekeeping.GetTasksAsync(true)).Count == 1, "kat görevlisi kendi görevini görüyor");
     var audit = await manager.Reports.GetAuditLogsAsync();
     t.Assert(audit.Any(a => a.Action == "Login") && audit.Any(a => a.EntityType == "Employee"), $"audit log kayıtları tutuldu ({audit.Count} kayıt)");
@@ -427,12 +427,12 @@ await runner.Run(19, "Ek: gösterge paneli, raporlar, personel ve kat hizmetleri
 
 await runner.Run(20, "Ek: hizmet talebi teslim edilince talep anındaki fiyatla folio'ya yazılır, iki kez teslim edilemez", async t =>
 {
-    var ada = await t.LoginAsync("misafir@darknet.local", Pw);
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
+    var ada = await t.LoginAsync("misafir@nocturnia.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
     var roomService = await t.ScalarAsync<long>("SELECT id FROM services WHERE name = 'Room Service'");
     await t.ExpectBusinessError(() => ada.ServiceOrders.RequestAsync(roomService, 1, null), "konaklama yokken talep reddedildi");
 
-    var adaGuest = await t.GuestIdAsync("misafir@darknet.local");
+    var adaGuest = await t.GuestIdAsync("misafir@nocturnia.local");
     var res = await desk.Reservations.CreateAsync(adaGuest, await t.RoomIdAsync("203"), today, today.AddDays(2), 1);
     await desk.FrontDesk.CheckInAsync(res.Id);
     t.Assert((await ada.ServiceOrders.GetMyStayAsync())?.Id == res.Id, "misafirin aktif konaklaması bulundu");
@@ -454,7 +454,7 @@ await runner.Run(20, "Ek: hizmet talebi teslim edilince talep anındaki fiyatla 
 
     // Eşzamanlı iki teslim isteği: satır kilidi yalnızca birine izin vermeli.
     var second = await ada.ServiceOrders.RequestAsync(roomService, 1, null);
-    var deskB = await t.LoginAsync("manager@darknet.local", Pw);
+    var deskB = await t.LoginAsync("manager@nocturnia.local", Pw);
     var results = await Task.WhenAll(Try(() => desk.ServiceOrders.DeliverAsync(second)), Try(() => deskB.ServiceOrders.DeliverAsync(second)));
     t.Assert(results.Count(ok => ok) == 1, "eşzamanlı iki teslimden yalnızca biri başarılı oldu");
     t.Assert(await t.ScalarAsync<long>($"SELECT count(*) FROM folio_charges WHERE folio_id = {folioId} AND charge_type = 'Service'") == 2,
@@ -463,11 +463,11 @@ await runner.Run(20, "Ek: hizmet talebi teslim edilince talep anındaki fiyatla 
 
 await runner.Run(21, "Ek: hizmet talebinde yetki, sahiplik, iptal ve check-out kuralları", async t =>
 {
-    var ada = await t.LoginAsync("misafir@darknet.local", Pw);
-    var desk = await t.LoginAsync("resepsiyon@darknet.local", Pw);
-    var hk = await t.LoginAsync("temizlik@darknet.local", Pw);
+    var ada = await t.LoginAsync("misafir@nocturnia.local", Pw);
+    var desk = await t.LoginAsync("resepsiyon@nocturnia.local", Pw);
+    var hk = await t.LoginAsync("temizlik@nocturnia.local", Pw);
     var minibar = await t.ScalarAsync<long>("SELECT id FROM services WHERE name = 'Minibar'");
-    var adaGuest = await t.GuestIdAsync("misafir@darknet.local");
+    var adaGuest = await t.GuestIdAsync("misafir@nocturnia.local");
     var res = await desk.Reservations.CreateAsync(adaGuest, await t.RoomIdAsync("203"), today, today.AddDays(1), 1);
     await desk.FrontDesk.CheckInAsync(res.Id);
 

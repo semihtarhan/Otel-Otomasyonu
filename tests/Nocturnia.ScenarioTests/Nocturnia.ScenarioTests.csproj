@@ -3,7 +3,7 @@
   <!--
     Uçtan uca iş kuralı testleri. WinForms gerektirmeyen katmanları (Models, Data, Services, Helpers)
     uygulama projesinden bağlantı (link) olarak derler ve gerçek bir PostgreSQL veritabanında çalıştırır.
-    Çalıştırma: dotnet run (proje klasöründe), ardından bağlantı dizesi argümanı: "Host=localhost;Database=darknet_pms_test;Username=postgres;Password=..."
+    Çalıştırma: dotnet run (proje klasöründe), ardından bağlantı dizesi argümanı: "Host=localhost;Database=nocturnia_test;Username=postgres;Password=..."
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>

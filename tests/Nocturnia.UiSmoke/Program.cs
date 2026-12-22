@@ -24,7 +24,7 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        var cs = args.Length > 0 ? args[0] : "Host=localhost;Port=5432;Database=darknet_pms_test;Username=postgres;Password=postgres";
+        var cs = args.Length > 0 ? args[0] : "Host=localhost;Port=5432;Database=nocturnia_test;Username=postgres;Password=postgres";
         _outDir = Path.GetFullPath(args.Length > 1 ? args[1] : "ui-smoke");
         Directory.CreateDirectory(_outDir);
 
@@ -63,7 +63,7 @@ internal static class Program
         async Task<List<Nocturnia.Models.Entities.HotelService>> ActiveServicesAsync()
         {
             var a = new AppServices(db);
-            await a.Auth.LoginAsync("admin@darknet.local", "Darknet123!");
+            await a.Auth.LoginAsync("admin@nocturnia.local", "Nocturnia123!");
             return await a.Catalog.GetAllAsync(false);
         }
 
@@ -77,22 +77,22 @@ internal static class Program
 
         // 2) Misafir
         var guest = new AppServices(db);
-        await guest.Auth.LoginAsync("misafir@darknet.local", "Darknet123!");
+        await guest.Auth.LoginAsync("misafir@nocturnia.local", "Nocturnia123!");
         await ShellSteps("Misafir", new GuestShellForm(guest),
             ["btnMenuDashboard", "btnMenuRooms", "btnMenuReservations", "btnMenuServices", "btnMenuFolio", "btnMenuProfile"]);
         var today = Formatting.Today;
         var free = await guest.Rooms.SearchAvailableAsync(today.AddDays(20), today.AddDays(23), 2);
         if (free.Count > 0) await Step("RoomDetailsModal", () => new RoomDetailsModal(guest, free[0], today.AddDays(20), today.AddDays(23), 2));
-        var adaReservation = await Id("select r.id from reservations r join guests g on g.id=r.guest_id where g.email='misafir@darknet.local' limit 1");
+        var adaReservation = await Id("select r.id from reservations r join guests g on g.id=r.guest_id where g.email='misafir@nocturnia.local' limit 1");
         await Step("ReservationDetailModal (misafir)", () => new ReservationDetailModal(guest, adaReservation));
         var catalogItem = (await ActiveServicesAsync()).First();
         await Step("ServiceRequestModal", () => new ServiceRequestModal(guest, catalogItem));
 
         // 3) Personel: her rol
-        foreach (var email in new[] { "admin@darknet.local", "manager@darknet.local", "resepsiyon@darknet.local", "temizlik@darknet.local" })
+        foreach (var email in new[] { "admin@nocturnia.local", "manager@nocturnia.local", "resepsiyon@nocturnia.local", "temizlik@nocturnia.local" })
         {
             var staff = new AppServices(db);
-            await staff.Auth.LoginAsync(email, "Darknet123!");
+            await staff.Auth.LoginAsync(email, "Nocturnia123!");
             await ShellSteps(email, new StaffShellForm(staff),
             [
                 "btnMenuDashboard", "btnMenuReservations", "btnMenuFrontdesk", "btnMenuFolios", "btnMenuOrders",
@@ -103,7 +103,7 @@ internal static class Program
 
         // 4) Personel modalları (admin)
         var admin = new AppServices(db);
-        await admin.Auth.LoginAsync("admin@darknet.local", "Darknet123!");
+        await admin.Auth.LoginAsync("admin@nocturnia.local", "Nocturnia123!");
         var folioId = await Id("select f.id from folios f join reservations r on r.id=f.reservation_id where r.status='CheckedIn' limit 1");
         var resId = await Id("select id from reservations where status='CheckedIn' limit 1");
         var room = (await admin.Rooms.GetRoomsAsync()).First(r => r.CustomNightlyRate is not null);

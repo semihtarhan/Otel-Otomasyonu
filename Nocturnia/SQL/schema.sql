@@ -1,9 +1,9 @@
 -- =====================================================================
 -- Nocturnia - PostgreSQL şeması
 -- Çalıştırma (PowerShell / CMD):
---   psql -U postgres -c "CREATE DATABASE darknet_pms;"
---   psql -U postgres -d darknet_pms -f SQL/schema.sql
---   psql -U postgres -d darknet_pms -f SQL/seed.sql
+--   psql -U postgres -c "CREATE DATABASE nocturnia;"
+--   psql -U postgres -d nocturnia -f SQL/schema.sql
+--   psql -U postgres -d nocturnia -f SQL/seed.sql
 -- Not: Script yeniden çalıştırılabilir; mevcut tabloları silip baştan kurar.
 -- =====================================================================
 
